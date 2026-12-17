@@ -47,7 +47,7 @@
       <div class="post-meta">
         <time datetime="2026-09-23T00:00:00+08:00">2026-09-23</time>
         <span class="meta-dot"></span>
-        <span>22 分钟阅读</span>
+        <span>23 分钟阅读</span>
         
       </div>
     </header>
@@ -64,6 +64,9 @@
           <li class="toc-h2"><a href="#%E4%B8%83%E8%AF%AD%E5%8F%A5">七.语句</a></li>
           <li class="toc-h2"><a href="#%E5%85%AB%E6%95%B0%E7%BB%84">八.数组</a></li>
           <li class="toc-h2"><a href="#%E4%B9%9D%E5%87%BD%E6%95%B0">九.函数</a></li>
+          <li class="toc-h2"><a href="#%E4%B9%9D%E6%95%B0%E7%BB%84%E4%B9%8B%E5%AD%97%E7%AC%A6%E6%95%B0%E7%BB%84">九.数组之字符数组</a></li>
+          <li class="toc-h2"><a href="#%E5%8D%81%E7%AE%97%E6%B3%95">十.算法</a></li>
+          <li class="toc-h3"><a href="#1%E7%AE%97%E6%B3%95%E4%B9%8B%E6%9F%A5%E6%89%BE%E7%AE%97%E6%B3%95">1.算法之查找算法</a></li>
         </ul>
       </aside>
       <div class="post-content prose">
@@ -763,6 +766,38 @@ for （int i = <span class="hljs-number">0</span><span class="hljs-comment">; i 
 <p>4，函数的递归</p>
 <p>  <strong>一个函数自身去调用自身</strong></p>
 <p> eg：求n的阶乘</p>
+<div class="code-block">
+  <div class="code-head"><span class="code-lang">dart</span><button class="code-copy" type="button">复制</button></div>
+  <pre><code class="hljs language-dart"><span class="hljs-comment">//定义函数</span>
+<span class="hljs-built_in">int</span> <span class="hljs-title function_">s</span>(<span class="hljs-built_in">int</span> n){
+<span class="hljs-keyword">if</span>(n==<span class="hljs-number">1</span>){
+<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+}
+<span class="hljs-keyword">else</span>{
+<span class="hljs-keyword">return</span> n*<span class="hljs-title function_">s</span>(n-<span class="hljs-number">1</span>);  <span class="hljs-comment">//如果n为3，此时s（3-1） = s（2）再次进入函数变成数值2与上一个数值3相乘，直到n为1返回数值1递归结束</span>
+}
+}</code></pre>
+</div>
+<p>5.随机函数(伪随机数）（可以用在游戏当中随机抽奖）</p>
+<div class="code-block">
+  <div class="code-head"><span class="code-lang">perl</span><button class="code-copy" type="button">复制</button></div>
+  <pre><code class="hljs language-perl"><span class="hljs-keyword">int</span> num0 = 数值;   <span class="hljs-regexp">//</span>初始值（种子）  -&gt; <span class="hljs-keyword">srand</span>()
+<span class="hljs-keyword">int</span> num1 = (a*num0+b)<span class="hljs-variable">%c</span>;   <span class="hljs-regexp">//a</span>,b,c的数值可以随便改 -&gt; 封装成 <span class="hljs-keyword">rand</span>() 然后将它给num1
+<span class="hljs-keyword">int</span> num2 = (a*num1+b)<span class="hljs-variable">%c</span>;</code></pre>
+</div>
+<p>srand函数和rand函数都在include&lt;stdlib.h&gt;头文件当中</p>
+<p>  eg：</p>
+<div class="code-block">
+  <div class="code-head"><span class="code-lang">dns</span><button class="code-copy" type="button">复制</button></div>
+  <pre><code class="hljs language-dns"> srand<span class="hljs-punctuation">(</span><span class="hljs-number">10</span><span class="hljs-punctuation">)</span><span class="hljs-comment">;</span>
+ int num1 = rand<span class="hljs-punctuation">(</span><span class="hljs-punctuation">)</span><span class="hljs-comment">;</span>
+ printf<span class="hljs-punctuation">(</span><span class="hljs-string">&quot;%d<span class="hljs-char escape_">\n</span>&quot;</span>,num1<span class="hljs-punctuation">)</span><span class="hljs-comment">; //就随机生成了一个数据 </span></code></pre>
+</div>
+<p>如果想生成多个随机数据，可以通过循环</p>
+<h2 id="九数组之字符数组">九.数组之字符数组<a class="heading-anchor" href="#%E4%B9%9D%E6%95%B0%E7%BB%84%E4%B9%8B%E5%AD%97%E7%AC%A6%E6%95%B0%E7%BB%84" aria-label="链接到此标题">#</a></h2>
+<p>  1.初始化  eg: char arr[] = &quot;hello&quot;;  //字符串最后一定以\0结尾，占一个元素，所以这个数组当中一共有6个元素，\0后的所有字符都无效</p>
+<h2 id="十算法">十.算法<a class="heading-anchor" href="#%E5%8D%81%E7%AE%97%E6%B3%95" aria-label="链接到此标题">#</a></h2>
+<h3 id="1算法之查找算法">1.算法之查找算法<a class="heading-anchor" href="#1%E7%AE%97%E6%B3%95%E4%B9%8B%E6%9F%A5%E6%89%BE%E7%AE%97%E6%B3%95" aria-label="链接到此标题">#</a></h3>
 <p>一.C程序的主要包括
 <strong>1.预处理器指令 2.函数 3.变量 4.语句 表达式 5.注释</strong></p>
 <p>###1.a.预处理器指令：#include&lt;stdio.h&gt; 在程序的第一行，告诉C编译器在实际编译之前要包含stdio.h头文件</p>
