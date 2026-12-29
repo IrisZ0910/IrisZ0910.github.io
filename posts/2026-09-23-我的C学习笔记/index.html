@@ -47,7 +47,7 @@
       <div class="post-meta">
         <time datetime="2026-09-23T00:00:00+08:00">2026-09-23</time>
         <span class="meta-dot"></span>
-        <span>25 分钟阅读</span>
+        <span>26 分钟阅读</span>
         
       </div>
     </header>
@@ -853,6 +853,43 @@ b.next = <span class="hljs-literal">NULL</span>;
 <h3 id="6链表的基础操作">6.链表的基础操作<a class="heading-anchor" href="#6%E9%93%BE%E8%A1%A8%E7%9A%84%E5%9F%BA%E7%A1%80%E6%93%8D%E4%BD%9C" aria-label="链接到此标题">#</a></h3>
 <p> 链表的创建</p>
 <p> （1）创建空链表</p>
+<div class="code-block">
+  <div class="code-head"><span class="code-lang">cpp</span><button class="code-copy" type="button">复制</button></div>
+  <pre><code class="hljs language-cpp"><span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>{
+<span class="hljs-type">int</span> value;
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>* next; <span class="hljs-comment">//含义：next指针指向结构体</span>
+};
+
+<span class="hljs-comment">//创建链表（带头结点的）</span>
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>* <span class="hljs-built_in">createList</span>(){
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>* list = (<span class="hljs-keyword">struct</span> node*)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(<span class="hljs-keyword">struct</span> node)); <span class="hljs-comment">//函数是局部变量，必须申请一个内存空间</span>
+<span class="hljs-keyword">if</span>(list == <span class="hljs-literal">NULL</span>){
+    <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;内存分配失败\n&quot;</span>);
+    <span class="hljs-built_in">exit</span>(<span class="hljs-number">1</span>); <span class="hljs-comment">//退出程序，向操作系统报告“程序是异常退出的” 通常0表示正常结束，非0表示异常结束</span>
+}
+list-&gt;next = <span class="hljs-literal">NULL</span>;  <span class="hljs-comment">//指向结构体的指针要加箭头</span>
+<span class="hljs-keyword">return</span> list;
+}
+<span class="hljs-comment">//使用数组来创建一个链表</span>
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>* <span class="hljs-built_in">list_creat</span>(<span class="hljs-type">int</span> data[], <span class="hljs-type">int</span> n){
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>* list = (<span class="hljs-keyword">struct</span> node*)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(<span class="hljs-keyword">struct</span> node)); <span class="hljs-comment">//创建一个空链表</span>
+<span class="hljs-keyword">if</span>(list == <span class="hljs-literal">NULL</span>){
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">NULL</span>; <span class="hljs-comment">//内存分配失败，返回空指针</span>
+}
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>* p = list; <span class="hljs-comment">//p指针指向list链表的头结点</span>
+<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++){
+    <span class="hljs-comment">//创建一个新结点</span>
+    <span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>* newNode = (<span class="hljs-keyword">struct</span> node*)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(<span class="hljs-keyword">struct</span> node)); <span class="hljs-comment">//创建一个新结点</span>
+    <span class="hljs-comment">//设置数据</span>
+
+    newNode-&gt;value = data[i];
+    newNode-&gt;next = <span class="hljs-literal">NULL</span>;
+    p-&gt;next = newNode;
+    p = newNode;
+}
+<span class="hljs-keyword">return</span> list;
+}</code></pre>
+</div>
 <p>注：malloc申请的空间是无类型的，需要将空间转换为结点相关的类型，malloc是在头文件&lt;stdlib.h&gt;中的</p>
 <p>堆空间：申请之后只要不释放内存数据就一直存在</p>
 <p>栈空间：函数调用完之后内存数据就会没</p>
